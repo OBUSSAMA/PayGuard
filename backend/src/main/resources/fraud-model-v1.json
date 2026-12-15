@@ -1,0 +1,13 @@
+{
+  "version": "v1.0.0",
+  "algorithm": "logistic-regression",
+  "trainedAt": "2026-01-10",
+  "trainingNote": "Demo model: weights hand-calibrated on SYNTHETIC fraud rules. scripts/train_fraud_model.py shows how a model of the same shape is trained offline. Not a production risk model.",
+  "bias": -5.2,
+  "weights": {
+    "amountLog": 0.55,
+    "highAmount": 1.2,
+    "night": 1.4,
+    "velocity": 0.6
+  }
+}

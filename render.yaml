@@ -1,0 +1,40 @@
+# Render "Blueprint": New -> Blueprint -> pick this repo. Creates the web service, a Postgres database and a Redis (Key Value) instance.
+databases:
+  - name: payguard-db
+    plan: free
+    databaseName: payguard
+    user: payguard
+
+services:
+  - type: keyvalue
+    name: payguard-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []            # internal connections only
+
+  - type: web
+    name: payguard
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: payguard-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: payguard-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: payguard-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: payguard-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: payguard-db, property: password }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: payguard-redis, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: DEMO_SEED
+        value: "true"
+      - key: LOGGING_STRUCTURED_FORMAT_CONSOLE
+        value: ecs
